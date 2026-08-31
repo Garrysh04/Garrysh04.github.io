@@ -1,5 +1,303 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaurav Sharma — Machine Learning &amp; Data Engineer, Dublin</title>
+<meta name="description" content="Machine Learning and Data Engineer based in Dublin. Data pipelines, predictive models and applied computer vision. MSc Artificial Intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#F7F7F4;
+  --surface:#FFFFFF;
+  --surface-2:#EEF1EC;
+  --ink:#161C19;
+  --muted:#57655D;
+  --faint:#85938B;
+  --line:#DCE1DA;
+  --accent:#0F6E5C;
+  --accent-soft:#E2EFEA;
+  --accent-line:#B5D5C9;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0E1211;
+    --surface:#161B19;
+    --surface-2:#1D2422;
+    --ink:#E9EEEB;
+    --muted:#9AA8A1;
+    --faint:#73807A;
+    --line:#28312D;
+    --accent:#4FC3A1;
+    --accent-soft:#172722;
+    --accent-line:#2C4740;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+
+nav{position:sticky;top:0;z-index:10;background:var(--ground);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+nav .mark{font-family:Archivo,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:16px;text-decoration:none;color:var(--ink)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+nav a{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+nav a:hover,nav a:focus-visible{color:var(--accent)}
+@media(max-width:640px){nav ul{display:none}}
+
+header.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+h1{font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(36px,7vw,54px);line-height:1.03;letter-spacing:-.03em;margin:0 0 18px}
+.lede{font-size:19px;color:var(--muted);margin:0 0 12px;max-width:56ch}
+.avail{font-size:16px;color:var(--ink);margin:0 0 28px;max-width:56ch}
+.avail b{font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.links a{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12.5px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:8px 14px}
+.links a:hover,.links a:focus-visible{border-color:var(--accent);color:var(--accent)}
+.links a.primary{background:var(--accent);border-color:var(--accent);color:var(--ground)}
+
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-family:Archivo,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 30px;max-width:58ch}
+h3{font-family:Archivo,sans-serif;font-weight:600;font-size:18px;letter-spacing:-.01em;margin:0 0 4px}
+p{margin:0 0 14px}
+
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px 24px;margin:0 0 16px}
+.proj-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.proj-top a{font-family:"IBM Plex Mono",monospace;font-size:11.5px;text-decoration:none;white-space:nowrap}
+.proj dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15.5px}
+.proj dt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);padding-top:5px}
+.proj dd{margin:0;color:var(--muted)}
+.proj dd strong{color:var(--ink);font-weight:600}
+@media(max-width:560px){.proj dl{grid-template-columns:1fr;gap:2px 0}.proj dt{padding-top:10px}}
+
+.role{padding:0 0 26px 22px;border-left:1px solid var(--line);position:relative;margin-bottom:0}
+.role:last-child{padding-bottom:0}
+.role::before{content:"";position:absolute;left:-4px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.role .meta{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--faint);margin:0 0 8px}
+.role ul{margin:0;padding-left:18px;color:var(--muted);font-size:15.5px}
+.role li{margin-bottom:5px}
+.aside{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:4px;padding:16px 18px;font-size:15.5px;color:var(--ink);margin-top:22px}
+.aside p{margin:0}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.skills h4{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:500}
+.skills p{font-size:15.5px;color:var(--muted);margin:0}
+
+.edu{margin-bottom:22px}
+.edu .meta{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--faint);margin:0 0 8px}
+.edu p{font-size:15.5px;color:var(--muted)}
+
+footer{padding:48px 0 64px;font-size:15.5px;color:var(--muted)}
+footer a{font-family:"IBM Plex Mono",monospace;font-size:13px}
+footer .fl{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top">Gaurav Sharma</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Dublin, Ireland</p>
+    <h1>Machine Learning &amp; Data Engineer</h1>
+    <p class="lede">I build the data pipelines and machine learning models that turn raw data into something a business can act on.</p>
+    <p class="avail"><b>Open to junior-to-mid ML Engineer, Data Engineer and Data Analyst roles in Dublin</b> — on-site, hybrid or remote. Stamp 1G graduate permission valid to February 2027; my target roles sit on Ireland's Critical Skills Occupations List.</p>
+    <ul class="links">
+      <li><a class="primary" href="mailto:garrysh04@gmail.com">garrysh04@gmail.com</a></li>
+      <li><a href="https://github.com/Garrysh04">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/garry0804">LinkedIn</a></li>
+      <li><a href="Gaurav_Sharma_Resume.pdf">Résumé (PDF)</a></li>
+    </ul>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Code and full write-ups on GitHub. Where a project has a number attached, it's the one from the run that's committed — not the flattering one.</p>
+
+    <article class="proj">
+      <div class="proj-top">
+        <h3>Bird Species Classification</h3>
+        <a href="https://github.com/Garrysh04/bird-species-classification">github ↗</a>
+      </div>
+      <dl>
+        <dt>Problem</dt><dd>Identify a bird species from a live camera feed, fast enough to be useful in real time rather than as a batch job.</dd>
+        <dt>Built</dt><dd>A Keras CNN trained on a labelled species dataset, with image augmentation — rotation, shift, flip, zoom — to compensate for a small and unevenly distributed training set, then tuned for webcam-speed inference.</dd>
+        <dt>Result</dt><dd><strong>79.8% test accuracy, 88.5% validation.</strong> The gap is the interesting part: the model fits the training classes very well and generalises less well, which is what a small per-class sample size does. Augmentation was the largest single gain against it. Transfer learning from a pretrained backbone is the obvious next step.</dd>
+        <dt>Stack</dt><dd>Python · TensorFlow/Keras · OpenCV · scikit-learn</dd>
+      </dl>
+    </article>
+
+    <article class="proj">
+      <div class="proj-top">
+        <h3>Countries by GDP — ETL Pipeline</h3>
+        <a href="https://github.com/Garrysh04/countries-by-gdp-etl">github ↗</a>
+      </div>
+      <dl>
+        <dt>Problem</dt><dd>Get a public data table into a shape a BI tool can read, on a schedule, without silently breaking when the source changes.</dd>
+        <dt>Built</dt><dd>Extract with BeautifulSoup against a pinned Web Archive snapshot, transform and clean the figures, load to both CSV and a SQLite table, with each stage timestamped to a log file so a failed run says where it failed.</dd>
+        <dt>Result</dt><dd>191 economies landed and queried back out of SQLite. Pinning the source rather than reading the live page is deliberate — a pipeline that silently reads the wrong column is worse than one that fails.</dd>
+        <dt>Stack</dt><dd>Python · BeautifulSoup · pandas · NumPy · SQLite</dd>
+      </dl>
+    </article>
+
+    <article class="proj">
+      <div class="proj-top">
+        <h3>Flight Price Prediction</h3>
+        <a href="https://github.com/Garrysh04">write-up ↗</a>
+      </div>
+      <dl>
+        <dt>Problem</dt><dd>Flight prices move with route, timing, airline and season, and a traveller has no way to judge whether today's fare is a good one.</dd>
+        <dt>Built</dt><dd>An end-to-end pipeline pulling live city, airport, route and schedule data from the Kiwi Tequila API; engineered features for route, departure and arrival timing, airline and passenger count; then benchmarked several regressors against a held-out set.</dd>
+        <dt>Result</dt><dd><strong>XGBRegressor, R² of 0.845</strong> — ahead of linear regression and random forest on the same split.</dd>
+        <dt>Stack</dt><dd>Python · pandas · scikit-learn · XGBoost · REST API integration</dd>
+      </dl>
+    </article>
+
+    <article class="proj">
+      <div class="proj-top">
+        <h3>Market Basket Analysis</h3>
+        <a href="https://github.com/Garrysh04/market-basket-analysis">github ↗</a>
+      </div>
+      <dl>
+        <dt>Problem</dt><dd>"Customers who bought X also bought Y" is easy to generate and easy to get wrong — a popular item appears alongside everything.</dd>
+        <dt>Built</dt><dd>Support, confidence and lift computed by hand first, so the metrics mean something, then Apriori across the full transaction set with minimum thresholds on each.</dd>
+        <dt>Result</dt><dd>Lift is the metric that separates a real association from a popular item. The worked example — light cream and chicken, around 0.45% support — is low-frequency and high-lift: exactly the signal a raw co-occurrence count buries.</dd>
+        <dt>Stack</dt><dd>Python · pandas · NumPy · apyori</dd>
+      </dl>
+    </article>
+
+    <article class="proj">
+      <div class="proj-top">
+        <h3>Spotify Music Recommender</h3>
+        <a href="https://github.com/Garrysh04/spotify-music-recommender">github ↗</a>
+      </div>
+      <dl>
+        <dt>Problem</dt><dd>With a catalogue that size, discovery isn't a search problem but a matching one — the listener can't describe what they want, so the system has to infer it.</dd>
+        <dt>Built</dt><dd>Eight audio features per track from the Spotify Web API, standardised so tempo doesn't dominate the features bounded between 0 and 1, then a cosine similarity matrix across the scaled vectors.</dd>
+        <dt>Result</dt><dd>Content-based only, and the README says so: no user history, and no evaluation harness. A production version would blend in collaborative filtering and measure precision@k against held-out listening data.</dd>
+        <dt>Stack</dt><dd>Python · spotipy · pandas · scikit-learn</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">Two years of production data work in Delhi, then Ireland — where the MSc and these projects were built alongside full-time work outside tech.</p>
+
+    <div class="role">
+      <h3>Data Management Specialist — WishFin</h3>
+      <p class="meta">Delhi, India · Mar 2022 – Jun 2023</p>
+      <ul>
+        <li>Owned data integrity and consistency across the lending and marketplace platforms</li>
+        <li>Built the validation and reconciliation checks that kept customer, product and loan data consistent across systems</li>
+        <li>Re-engineered high-volume data acquisition workflows, cutting acquisition costs by <strong>30%</strong></li>
+        <li>Co-designed and shipped the customer-support chatbot on the company website, removing roughly <strong>two-thirds</strong> of routine queries from the support desk</li>
+        <li>Documented the chatbot architecture and trained the internal team to run and maintain it</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <h3>Assistant Relationship Manager — Mywish Marketplaces</h3>
+      <p class="meta">New Delhi, India · Jan 2021 – Mar 2022</p>
+      <ul>
+        <li>Managed the day-to-day relationship with TATA Capital, one of the company's largest partner accounts</li>
+        <li>Analysed enquiry and application data to find which leads were worth pursuing and where the process was losing people</li>
+        <li>Contributed to a <strong>60%</strong> increase in client conversion by reworking how leads were qualified and followed up</li>
+        <li>Highest sales figure on the team in my second month after training</li>
+      </ul>
+    </div>
+
+    <div class="aside">
+      <p>Since moving to Ireland I've worked full time outside tech — warehouse operations, and currently site security — while completing the MSc and building the projects above. It's on my LinkedIn and I'd rather name it than let it look like a gap.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>What I work in</h2>
+    <p class="sub">Tools I've used on something real, not a list of everything I've read about.</p>
+    <div class="skills">
+      <div>
+        <h4>Languages &amp; data</h4>
+        <p>Python, SQL, pandas, NumPy</p>
+      </div>
+      <div>
+        <h4>ML &amp; deep learning</h4>
+        <p>scikit-learn, XGBoost, TensorFlow, Keras, OpenCV</p>
+      </div>
+      <div>
+        <h4>Data engineering</h4>
+        <p>PySpark, Databricks, ETL pipeline design, SQLite</p>
+      </div>
+      <div>
+        <h4>Cloud &amp; tooling</h4>
+        <p>Azure, AWS, Git, Docker, Jupyter</p>
+      </div>
+      <div>
+        <h4>Applied areas</h4>
+        <p>Predictive modelling, computer vision, recommender systems, association rule mining, LLM workflows and chatbot integration</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="edu">
+      <h3>MSc Artificial Intelligence — Dublin Business School</h3>
+      <p class="meta">2023 – 2025</p>
+      <p>Thesis: the effect of data augmentation on lightweight models — showing that augmenting raw training data lets smaller architectures reach comparable performance at a fraction of the computational load, widening where such models can realistically be deployed.</p>
+    </div>
+    <div class="edu">
+      <h3>BSc Computer Science — Vivekananda Institute of Professional Studies</h3>
+      <p class="meta">2018 – 2021</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>Based in Dublin. Open to ML engineering, data engineering and analytics roles across Ireland.</p>
+    <div class="fl">
+      <a href="mailto:garrysh04@gmail.com">garrysh04@gmail.com</a>
+      <a href="https://github.com/Garrysh04">github.com/Garrysh04</a>
+      <a href="https://linkedin.com/in/garry0804">linkedin.com/in/garry0804</a>
+      <a href="Gaurav_Sharma_Resume.pdf">Résumé (PDF)</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
